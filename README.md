@@ -60,7 +60,20 @@ PHP 8.3.35 (cli) (built: Oct  6 2026 01:28:43) (NTS)
 ```
 
 ```text
-(pega aquí la salida)
+[+] run 1/1
+ ✔ Container docker-aw-db-1 Running                                                                                                                 0.0s
+Container docker-aw-wpcli-run-c3e4af696c07 Creating 
+Container docker-aw-wpcli-run-c3e4af696c07 Created 
+WordPress version: 7.1.4
+Database revision: 61833
+TinyMCE version:   4.9110 (49110-20250317)
+Package language:  en_US
+[+] run 1/1
+ ✔ Container docker-aw-db-1 Running                                                                                                                 0.0s
+Container docker-aw-wpcli-run-0c035de6d5df Creating 
+Container docker-aw-wpcli-run-0c035de6d5df Created 
+version	update_type	package_url
+7.1.5	minor	https://downloads.wordpress.org/release/wordpress-7.1.5-partial-4.zip
 ```
 
 ### 1.4 Plugins y temas
@@ -71,12 +84,28 @@ PHP 8.3.35 (cli) (built: Oct  6 2026 01:28:43) (NTS)
 ```
 
 ```text
-(pega aquí la salida)
+[+] run 1/1
+ ✔ Container docker-aw-db-1 Running                                                                                                                 0.0s
+Container docker-aw-wpcli-run-da83588d220a Creating 
+Container docker-aw-wpcli-run-da83588d220a Created 
+name	version	update	update_version
+complianz-gdpr	7.5.7	none	
+contact-form-7	6.2.5	none	
+flamingo	2.6.4	none	
+limit-login-attempts-reloaded	3.3.10	none	
+simple-history	5.36.0	none	
+wordpress-importer	0.9.7	none	
+[+] run 1/1
+ ✔ Container docker-aw-db-1 Running                                                                                                                 0.0s
+Container docker-aw-wpcli-run-ffed32cc821d Creating 
+Container docker-aw-wpcli-run-ffed32cc821d Created 
+name	version	update
+iaw-hijo	0.1.0	none
+twentytwentyfive	1.5	none
+twentytwentyfour	1.6	none
+twentytwentythree	1.7	none
 ```
 
-**Comprobación:** PHP 8.3.x, WordPress 7.1.x y columna `update` con `none` o `available`. ☐ Correcto
-
-> 📌 Copia estas versiones en la tabla «Versión antes» del [resumen de versiones](#resumen-de-versiones-sección-7-del-informe).
 
 ---
 
@@ -90,7 +119,13 @@ PHP 8.3.35 (cli) (built: Oct  6 2026 01:28:43) (NTS)
 ```
 
 ```text
-(pega aquí la salida)
+== Copia de seguridad 20261125-183551 ==
+-> Volcando la base de datos...
+-> Empaquetando wp-content...
+OK. Copia guardada:
+-rw-r--r-- 1 vanxu vanxu 241K nov 25 18:35 backups/db_20261125-183551.sql.gz
+-rw-r--r-- 1 vanxu vanxu  27M nov 25 18:35 backups/wp-content_20261125-183551.tar.gz
+Copias disponibles: 3 (se conservan 7)
 ```
 
 ```bash
@@ -98,11 +133,12 @@ git status
 ```
 
 ```text
-(pega aquí la salida; debe estar limpio)
+En la rama sesion17
+nada para hacer commit, el árbol de trabajo está limpio
 ```
 
 ```bash
-git switch -c ra3-actualizacion
+git switch -c sesion18
 ```
 
 ```text
@@ -114,14 +150,19 @@ ls -lh backups/
 ```
 
 ```text
-(pega aquí la salida; debe aparecer la copia nueva)
+total 80M
+-rw-r--r-- 1 vanxu vanxu  324 nov 17 17:19 backup.log
+-rw-r--r-- 1 vanxu vanxu 257K nov 17 17:00 db_20261117-170034.sql.gz
+-rw-r--r-- 1 vanxu vanxu 260K nov 17 17:19 db_20261117-171907.sql.gz
+-rw-r--r-- 1 vanxu vanxu 241K nov 25 18:35 db_20261125-183551.sql.gz
+-rw-r--r-- 1 vanxu vanxu 257K nov 17 16:41 prueba.sql.gz
+-rw-r--r-- 1 vanxu vanxu  27M nov 17 17:00 wp-content_20261117-170034.tar.gz
+-rw-r--r-- 1 vanxu vanxu  27M nov 17 17:19 wp-content_20261117-171907.tar.gz
+-rw-r--r-- 1 vanxu vanxu  27M nov 25 18:35 wp-content_20261125-183551.tar.gz
 ```
 
-**Nombre de la copia creada hoy:** `AAAAMMDD-HHMMSS` → _______________
+**Nombre de la copia creada hoy:** `27M nov 25 18:35 wp-content_20261125-183551.tar.gz` → _______________
 
-**Pregunta:** ¿Por qué no se debe actualizar sin una copia hecha ese mismo día?
-
-_(Tu respuesta)_
 
 ---
 
@@ -129,14 +170,23 @@ _(Tu respuesta)_
 
 ### 3.1 Instalar una versión anterior de Contact Form 7
 
-> Sustituye `?.?.?` por la versión anterior a la última estable.
 
 ```bash
-./wp plugin install contact-form-7 --version=?.?.? --force
+./wp plugin install contact-form-7 --version=6.2.6 --force
 ```
 
 ```text
-(pega aquí la salida)
+[+] run 1/1
+ ✔ Container docker-aw-db-1 Running                                                                                                                 0.0s
+Container docker-aw-wpcli-run-d95bbb8d2201 Creating 
+Container docker-aw-wpcli-run-d95bbb8d2201 Created 
+Installing Contact Form 7 (6.2.6)
+Descargando el paquete de instalación desde https://downloads.wordpress.org/plugin/contact-form-7.6.2.6.zip...
+Descomprimiendo...
+Instalando el plugin...
+Eliminando la versión antigua del plugin...
+El plugin se ha actualizado correctamente.
+Success: Installed 1 of 1 plugins.
 ```
 
 ```bash
@@ -144,7 +194,12 @@ _(Tu respuesta)_
 ```
 
 ```text
-(pega aquí la salida; update_version debe mostrar la versión actual)
+[+] run 1/1
+ ✔ Container docker-aw-db-1 Running                                                                                                                 0.0s
+Container docker-aw-wpcli-run-1e8d4089b911 Creating 
+Container docker-aw-wpcli-run-1e8d4089b911 Created 
+name	version	update_version
+contact-form-7	6.2.6	
 ```
 
 ### 3.2 Simulación de la actualización
@@ -154,7 +209,13 @@ _(Tu respuesta)_
 ```
 
 ```text
-(pega aquí la salida)
+[+] run 1/1
+ ✔ Container docker-aw-db-1 Running                                                                                                                 0.0s
+Container docker-aw-wpcli-run-5dd384ad5ee2 Creating 
+Container docker-aw-wpcli-run-5dd384ad5ee2 Created 
+Available plugin updates:
+name	status	version	update_version
+limit-login-attempts-reloaded	active	3.3.10	3.4.7
 ```
 
 ### 3.3 Actualización real
@@ -164,20 +225,21 @@ _(Tu respuesta)_
 ```
 
 ```text
-(pega aquí la salida; tabla con old_version, new_version y Updated)
+[+] run 1/1
+ ✔ Container docker-aw-db-1 Running                                                                                                                 0.0s
+Container docker-aw-wpcli-run-f6db4cd9564d Creating 
+Container docker-aw-wpcli-run-f6db4cd9564d Created 
+Activando el modo de mantenimiento...
+Descargando la actualización desde https://downloads.wordpress.org/plugin/limit-login-attempts-reloaded.3.4.7.zip...
+Descomprimiendo la actualización...
+Instalando la última versión...
+Eliminando la versión antigua del plugin...
+El plugin se ha actualizado correctamente.
+Desactivando el modo de mantenimiento...
+name	old_version	new_version	status
+limit-login-attempts-reloaded	3.3.10	3.4.7	Updated
+Success: Updated 1 of 1 plugins.
 ```
-
-### 3.4 Verificación del formulario de Contacto
-
-- ☐ El formulario de Contacto se muestra correctamente.
-- ☐ He enviado un mensaje de prueba.
-- ☐ El mensaje aparece guardado en Flamingo.
-
-![Captura del mensaje en Flamingo](docs/img/paso3-flamingo.png)
-
-**Pregunta:** ¿Qué diferencia hay entre `--dry-run` y la actualización normal? ¿Por qué es útil?
-
-_(Tu respuesta)_
 
 ---
 
@@ -514,64 +576,5 @@ _(Tu respuesta)_
 
 _(Tu respuesta)_
 
----
 
-## Paso 11 · Cierre del bloque: informe y pull request
 
-```bash
-git add INFORME_RA3.md scripts/ README.md
-git commit -m "RA3: informe de administración"
-git push
-```
-
-```text
-(pega aquí la salida)
-```
-
-- ☐ Todas las secciones de `INFORME_RA3.md` completadas
-- ☐ Pull request abierta de `ra3-admin` hacia `main`
-- ☐ Título: «RA3 · Administración del gestor de contenidos»
-- ☐ Descripción con enlace a `INFORME_RA3.md`
-- ☐ `backups/`, `logs/`, `informes/` y `exportaciones/` **no** aparecen en los cambios
-- ☐ Stack en marcha / codespace disponible para la revisión
-
-**Enlace a la pull request:** _______________________
-
----
-
-## Conclusiones
-
-### Resumen de lo realizado
-
-_(Qué has actualizado, en qué orden y por qué.)_
-
-### Dificultades encontradas
-
-_(Errores, soluciones aplicadas y qué harías distinto.)_
-
-### Aprendizajes clave
-
-- Actualizar una capa cada vez permite saber qué ha provocado un fallo.
-- _(Añade los tuyos)_
-
----
-
-## Anexo · Chuleta de órdenes del bloque
-
-| Orden | Para qué |
-|---|---|
-| `./wp user list` | Usuarios |
-| `./wp user create U correo --role=R` | Crear usuario |
-| `./wp role list` · `./wp cap list R` | Roles y capacidades |
-| `./wp plugin list` · `install X --activate` · `delete X` | Plugins |
-| `./scripts/backup.sh` | Copia de seguridad |
-| `./scripts/restore.sh [FECHA]` | Restaurar |
-| `./wp export --stdout > f.xml` | Exportar WXR |
-| `./wp import /datos/f.xml --authors=create` | Importar WXR |
-| `./wp user import-csv /datos/f.csv` | Importar usuarios |
-| `./wp theme list` · `./wp scaffold child-theme …` | Temas |
-| `curl -s localhost:8080/feed/` | Ver el canal RSS |
-| `./wp core check-update` · `update --minor` | Núcleo |
-| `./wp core verify-checksums` | Integridad del núcleo |
-| `tail -f logs/access.log` | Visitas en directo |
-| `./scripts/informe-accesos.sh` | Informe de accesos |
